@@ -1,26 +1,30 @@
 package com.bezkoder.spring.datajpa.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "tutorials")
 public class Tutorial {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
-	private long id;
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
-	@Column(name = "title")
+	@Column(name = "title", nullable = false, length = 255)
 	private String title;
 
-	@Column(name = "description")
+	@Column(name = "description", length = 2000)
 	private String description;
 
-	@Column(name = "published")
+	@Column(name = "published", nullable = false)
 	private boolean published;
 
-	public Tutorial() {
-
+	protected Tutorial() {
 	}
 
 	public Tutorial(String title, String description, boolean published) {
@@ -29,7 +33,7 @@ public class Tutorial {
 		this.published = published;
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
@@ -53,13 +57,13 @@ public class Tutorial {
 		return published;
 	}
 
-	public void setPublished(boolean isPublished) {
-		this.published = isPublished;
+	public void setPublished(boolean published) {
+		this.published = published;
 	}
 
 	@Override
 	public String toString() {
-		return "Tutorial [id=" + id + ", title=" + title + ", desc=" + description + ", published=" + published + "]";
+		return "Tutorial [id=" + id + ", title=" + title + ", description=" + description + ", published=" + published + "]";
 	}
 
 }
